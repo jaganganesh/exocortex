@@ -36,13 +36,16 @@ console.log(getMetadata(req)); // { receivedAt: ..., attempts: 1 }
 // Once `req` is no longer referenced elsewhere, its WeakMap entry is auto-GC'd!
 req = null;
 
-// WeakSet: track visited objects (e.g., cycle detection in deep clone / graph traversal)
-const visited = new WeakSet();
-function hasCycle(node) {
+// WeakSet: track the active recursion path for cycle detection
+function hasCycle(node, active = new WeakSet()) {
   if (node === null || typeof node !== "object") return false;
-  if (visited.has(node)) return true;
-  visited.add(node);
-  return Object.values(node).some(hasCycle);
+  if (active.has(node)) return true;
+  active.add(node);
+  const cycleFound = Object.values(node).some((child) =>
+    hasCycle(child, active),
+  );
+  active.delete(node);
+  return cycleFound;
 }
 ```
 

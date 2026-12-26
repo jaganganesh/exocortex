@@ -24,7 +24,7 @@ from pathlib import Path
 
 def save_config(path: Path, data: dict[str, object]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    # Atomic-style safe write or clean UTF-8 text write
+    # Straightforward UTF-8 text write (not atomic)
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 def load_config(path: Path) -> dict[str, object]:

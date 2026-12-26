@@ -20,9 +20,22 @@ Special ("dunder") methods let your custom classes integrate seamlessly with Pyt
 
 ```python
 class Vector:
+    __slots__ = ("_x", "_y")
+
     def __init__(self, x: float, y: float) -> None:
-        self.x = x
-        self.y = y
+        object.__setattr__(self, "_x", x)
+        object.__setattr__(self, "_y", y)
+
+    def __setattr__(self, name: str, value: object) -> None:
+        raise AttributeError("Vector is immutable")
+
+    @property
+    def x(self) -> float:
+        return self._x
+
+    @property
+    def y(self) -> float:
+        return self._y
 
     # __repr__: unambiguous developer representation (fallback for __str__!)
     def __repr__(self) -> str:

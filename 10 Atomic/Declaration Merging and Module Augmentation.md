@@ -18,8 +18,12 @@ Module Augmentation safely extends third-party interfaces (like Express `Request
 ### Syntax & Clean Example
 
 ```ts
-interface ImportMetaEnv {
-  readonly VITE_API_URL: string;
+export {};
+
+declare module "vite" {
+  interface ImportMetaEnv {
+    readonly VITE_API_URL: string;
+  }
 }
 ```
 

@@ -21,7 +21,8 @@ All standard JavaScript numbers are **64-bit IEEE 754 floating-point values** (n
 ```js
 // 1. Floating-point precision trap: 0.1 + 0.2 === 0.30000000000000004
 function almostEqual(a, b) {
-  return Math.abs(a - b) < Number.EPSILON;
+  const tolerance = Number.EPSILON * Math.max(1, Math.abs(a), Math.abs(b));
+  return Math.abs(a - b) <= tolerance;
 }
 console.log(almostEqual(0.1 + 0.2, 0.3)); // true
 

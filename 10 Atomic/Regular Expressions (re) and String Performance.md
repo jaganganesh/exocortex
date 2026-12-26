@@ -31,7 +31,7 @@ match = LOG_RE.search("[ERROR] 2026-12-26: Timeout")
 if match:
     print(match.groupdict())  # {'level': 'ERROR', 'date': '2026-12-26', 'msg': 'Timeout'}
 
-# Use re.finditer() for lazy O(1) memory iteration over huge texts!
+# Use re.finditer() for lazy iteration over huge texts!
 tags = [m.group(1) for m in re.finditer(r"#(\w+)", "Learn #python and #typing")]
 ```
 

@@ -49,6 +49,10 @@ function promiseAll(iterable) {
 
 // 2. Concurrency Limiter (e.g., max 3 parallel API calls at a time!)
 async function mapWithConcurrency(items, limit, asyncWorker) {
+  if (!Number.isInteger(limit) || limit <= 0) {
+    throw new RangeError("Concurrency limit must be a positive integer");
+  }
+
   const results = new Array(items.length);
   let nextIndex = 0;
 

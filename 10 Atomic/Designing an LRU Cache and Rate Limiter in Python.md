@@ -65,7 +65,7 @@ class RateLimiter:
 ### Interview Quick-Check
 
 > **Q:** Why use `time.monotonic()` instead of `time.time()` in a rate limiter or timeout?
-> **A:** `time.time()` can jump backward or forward during NTP clock syncs or DST adjustments, breaking duration math. `time.monotonic()` only ever moves forward.
+> **A:** `time.time()` can jump backward or forward during system clock adjustments, breaking duration math. `time.monotonic()` only ever moves forward.
 
 ## Related Ideas
 

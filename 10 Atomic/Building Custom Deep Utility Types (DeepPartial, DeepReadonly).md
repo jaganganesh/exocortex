@@ -22,11 +22,15 @@ type Builtin = Date | RegExp | ((...args: any[]) => unknown);
 
 type DeepReadonly<T> = T extends Builtin
   ? T
-  : T extends readonly (infer U)[]
-    ? readonly DeepReadonly<U>[]
-    : T extends object
-      ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
-      : T;
+  : T extends ReadonlyMap<infer K, infer V>
+    ? ReadonlyMap<DeepReadonly<K>, DeepReadonly<V>>
+    : T extends ReadonlySet<infer U>
+      ? ReadonlySet<DeepReadonly<U>>
+      : T extends readonly (infer U)[]
+        ? readonly DeepReadonly<U>[]
+        : T extends object
+          ? { readonly [K in keyof T]: DeepReadonly<T[K]> }
+          : T;
 
 type Prettify<T> = { [K in keyof T]: T[K] } & {};
 ```

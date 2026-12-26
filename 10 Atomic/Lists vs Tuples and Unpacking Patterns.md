@@ -14,7 +14,7 @@ Reference:
 
 ## Idea
 
-Think of a **`list`** as a **mutable homogeneous collection** (items of the same kind, dynamic length) and a **`tuple`** as an **immutable heterogeneous record** (fixed fields where position has meaning — also hashable if its elements are hashable!).
+Think of a **`list`** as a **mutable collection** (dynamic length; items may be any type) and a **`tuple`** as an **immutable fixed-position record** (position has meaning — also hashable if its elements are hashable!).
 
 ### Syntax & Clean Example
 

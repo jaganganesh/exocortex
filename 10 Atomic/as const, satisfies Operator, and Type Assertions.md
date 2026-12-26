@@ -14,7 +14,7 @@ Reference:
 
 ## Idea
 
-- **`as const`:** Freezes an expression to its narrowest deeply `readonly` literal type.
+- **`as const`:** Produces the narrowest deeply `readonly` literal type at compile time; it does not freeze the runtime value.
 - **`satisfies Type` (TS 4.9+):** Validates conformance to `Type` while **preserving the exact inferred literal type**.
 - **`as Type`:** Unchecked compiler override (avoid whenever possible).
 

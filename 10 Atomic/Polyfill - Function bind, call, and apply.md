@@ -34,10 +34,14 @@ function myCall(fn, context, ...args) {
 
 // 2. myApply — validates array-like args and delegates to myCall
 function myApply(fn, context, argsArray = []) {
-  if (argsArray != null && !Array.isArray(argsArray)) {
+  if (
+    argsArray !== undefined &&
+    (argsArray === null ||
+      (typeof argsArray !== "object" && typeof argsArray !== "function"))
+  ) {
     throw new TypeError("CreateListFromArrayLike called on non-object");
   }
-  return myCall(fn, context, ...(argsArray ?? []));
+  return myCall(fn, context, ...Array.from(argsArray ?? []));
 }
 
 // 3. myBind — supports partial arguments AND works correctly if called with `new`!

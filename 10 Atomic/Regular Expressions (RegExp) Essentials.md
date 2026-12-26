@@ -19,7 +19,7 @@ Regular Expressions match, extract, and transform text patterns. Keep regexes **
 
 - Character classes: `\d` (digit), `\w` (word char), `\s` (whitespace), `.` (any except newline)
 - Quantifiers: `*` (0+), `+` (1+), `?` (0 or 1), `{n,m}` (range), add `?` for lazy (`+?`)
-- Anchors: `^` (start), `$` (end), `` (word boundary)
+- Anchors: `^` (start), `$` (end), `\b` (word boundary)
 - Flags: `g` (global), `i` (case-insensitive), `m` (multiline), `u` (Unicode), `s` (dotAll)
 
 ### Syntax & Clean Example

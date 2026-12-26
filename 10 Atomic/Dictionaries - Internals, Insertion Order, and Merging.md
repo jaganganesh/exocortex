@@ -27,7 +27,7 @@ config = defaults | overrides  # {'theme': 'dark', 'timeout': 30, 'retries': 3}
 # 2. Safe lookup with .get() (never triggers KeyError)
 timeout = config.get("timeout", 10)
 
-# 3. Dynamic dict views (.keys(), .values(), .items()) support set operations!
+# 3. Dict key views support set operations!
 shared_keys = defaults.keys() & overrides.keys()  # {'theme'}
 
 # 4. Sorting a dict by value cleanly
@@ -39,6 +39,7 @@ leaderboard = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
 
 - **Hashable key requirement:** Keys must implement consistent `__hash__` and `__eq__` (if `a == b`, then `hash(a) == hash(b)` MUST hold!).
 - **Compact dict layout:** Uses two arrays (a sparse index table + a dense entries table), cutting RAM usage by ~20–25% while keeping insertion order for free.
+- **Dict views:** `dict_keys` supports set operations. `dict_items` also supports set operations when every `(key, value)` pair is hashable.
 
 ### Interview Quick-Check
 

@@ -24,8 +24,24 @@ function deepClone(value, seen = new WeakMap()) {
   if (value === null || typeof value !== "object") return value;
   if (seen.has(value)) return seen.get(value); // Breaks infinite circular loops!
 
-  if (value instanceof Date) return new Date(value.getTime());
-  if (value instanceof RegExp) return new RegExp(value.source, value.flags);
+  if (value instanceof Date) {
+    const copy = new Date(value.getTime());
+    seen.set(value, copy);
+    for (const key of Reflect.ownKeys(value)) {
+      copy[key] = deepClone(value[key], seen);
+    }
+    return copy;
+  }
+
+  if (value instanceof RegExp) {
+    const copy = new RegExp(value.source, value.flags);
+    copy.lastIndex = value.lastIndex;
+    seen.set(value, copy);
+    for (const key of Reflect.ownKeys(value)) {
+      copy[key] = deepClone(value[key], seen);
+    }
+    return copy;
+  }
 
   if (value instanceof Map) {
     const copy = new Map();

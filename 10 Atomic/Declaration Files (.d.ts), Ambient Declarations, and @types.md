@@ -22,12 +22,16 @@ declare module "*.svg" {
   const src: string;
   export default src;
 }
+```
+
+```ts
+export {};
+
 declare global {
   interface Window {
     __APP_VERSION__?: string;
   }
 }
-export {};
 ```
 
 ### Interview Quick-Check
