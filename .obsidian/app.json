@@ -1,0 +1,18 @@
+{
+  "promptDelete": false,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00 Inbox",
+  "attachmentFolderPath": "20 Literature",
+  "alwaysUpdateLinks": true,
+  "userIgnoreFilters": [
+    "90 Templates/",
+    "node_modules/"
+  ],
+  "pdfExportSettings": {
+    "includeName": true,
+    "pageSize": "A4",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 80
+  }
+}

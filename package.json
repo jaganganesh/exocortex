@@ -1,0 +1,54 @@
+{
+  "name": "exocortex",
+  "version": "0.0.1",
+  "private": true,
+  "description": "JavaScript, TypeScript & Python interview prep & knowledge base in Obsidian: 160+ Zettelkasten atomic notes, Dataview MOCs, polyfills, and Big-O tables.",
+  "homepage": "https://github.com/jaganganesh/exocortex#readme",
+  "bugs": {
+    "url": "https://github.com/jaganganesh/exocortex/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jaganganesh/exocortex.git"
+  },
+  "author": {
+    "name": "Jagan Ganesh",
+    "url": "https://github.com/jaganganesh"
+  },
+  "license": "MIT",
+  "scripts": {
+    "prepare": "husky",
+    "format": "prettier --write \"**/*.md\"",
+    "format:check": "prettier --check \"**/*.md\""
+  },
+  "keywords": [
+    "obsidian",
+    "zettelkasten",
+    "second-brain",
+    "pkm",
+    "knowledge-base",
+    "javascript",
+    "typescript",
+    "python",
+    "interview-preparation",
+    "technical-interview",
+    "coding-interview",
+    "cheatsheet",
+    "study-notes",
+    "developer-roadmap",
+    "dataview",
+    "obsidian-vault",
+    "obsidian-template",
+    "algorithms",
+    "data-structures",
+    "software-engineering"
+  ],
+  "lint-staged": {
+    "*.md": "prettier --write"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "showRibbon": true,
+  "theme": "system",
+  "enabledCssSnippets": [
+    "hide-node-modules"
+  ]
+}
